@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
       category: category || 'OTHER',
       body,
       status: 'OPEN',
-      assignedTo: undefined,
+      assignedTo: 'UNASSIGNED',
       createdAt: new Date().toISOString(),
     };
 
