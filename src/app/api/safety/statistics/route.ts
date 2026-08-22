@@ -23,7 +23,7 @@ export async function GET() {
       prisma.safetyAlert.count({ where: { active: true } }),
       prisma.emergencyEvent.count({ where: { createdAt: { gte: monthAgo } } }),
       prisma.emergencyEvent.count({ where: { status: { in: ['ACTIVE', 'ACKNOWLEDGED'] } } }),
-      prisma.safeWalkSession.count({ where: { createdAt: { gte: monthAgo } } }),
+      prisma.safeWalkSession.count({ where: { startedAt: { gte: monthAgo } } }),
       prisma.safetyReport.groupBy({ by: ['category'], _count: { _all: true } }),
       prisma.safetyReport.groupBy({ by: ['status'], _count: { _all: true } }),
       prisma.safetyReport.count({ where: { status: 'RESOLVED' } }),

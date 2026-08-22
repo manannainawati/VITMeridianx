@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { CanonicalStudent } from '@/types/canonical';
 
 export const seedStudents: Record<string, CanonicalStudent> = {

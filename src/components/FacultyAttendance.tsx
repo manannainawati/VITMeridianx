@@ -173,7 +173,7 @@ export default function FacultyAttendance() {
                     </div>
                     <div>
                       <p className="text-white font-medium">{student.personalInfo.fullName}</p>
-                      <p className="text-sm text-zinc-400">{regNo} • {student.academicInfo.program}</p>
+                      <p className="text-sm text-zinc-400">{regNo} • {student.enrollment.program}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">

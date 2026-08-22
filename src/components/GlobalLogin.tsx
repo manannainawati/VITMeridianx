@@ -28,7 +28,7 @@ export default function GlobalLogin({ onLoginSuccess }: GlobalLoginProps) {
       updateUser({
         name: stu.personalInfo.fullName,
         regNo: stu.id,
-        email: stu.personalInfo.email,
+        email: stu.personalInfo.email || '',
         avatar: stu.personalInfo.avatarUrl || '',
       });
       setActiveRole('STUDENT');

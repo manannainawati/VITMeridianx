@@ -322,5 +322,6 @@ export function getAssignedLabel(role: RoutingRole, blockName?: string): string 
     case 'warden_food':         return 'Warden (Food & Mess)';
     case 'warden_discipline':   return 'Warden (Discipline)';
     case 'director':            return 'Director (Hostels)';
+    default:                    return 'Unassigned';
   }
 }

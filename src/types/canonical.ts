@@ -18,6 +18,7 @@ export interface CanonicalStudent {
     bloodGroup: string;
     guardianName: string;
     guardianContact: string;
+    email?: string;
     avatarUrl?: string;
   };
   enrollment: {
@@ -281,3 +282,35 @@ export interface SystemEvent {
   payload: any;
   timestamp: string;
 }
+
+export interface ExamScore {
+  courseCode: string;
+  courseName: string;
+  semester: number;
+  cat1: number | null;
+  cat2: number | null;
+  fat: number | null;
+  total: number | null;
+  grade: string;
+  credits: number;
+}
+
+export interface Event {
+  id: string;
+  title: string;
+  date: string;
+  venue: string;
+  category: string;
+  description?: string;
+  registeredStudents?: string[];
+}
+
+export interface Feedback {
+  id: string;
+  studentId: string;
+  courseCode: string;
+  rating: number;
+  comment: string;
+  submittedAt: string;
+}
+
