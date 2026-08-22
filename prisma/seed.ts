@@ -200,7 +200,7 @@ async function main() {
       await prisma.hostelComplaint.create({
         data: {
           userId: student.id,
-          hostelBlock: student.year === '25' ? 'F' : getRandomItem(['A', 'B', 'C', 'D', 'E']), // rough guess
+          hostelBlock: student.year === 25 ? 'F' : getRandomItem(['A', 'B', 'C', 'D', 'E']), // rough guess
           roomNumber: `${getRandomInt(1, 6)}${getRandomInt(10, 99).toString().padStart(2, '0')}`,
           title: getRandomItem(['Fan not working', 'AC cooling issue', 'Water leakage', 'Wifi very slow']),
           description: 'Need maintenance ASAP',
