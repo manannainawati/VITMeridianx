@@ -63,6 +63,34 @@ async function main() {
   await prisma.user.deleteMany();
 
   console.log('Generating 800 mock students for VIT Chennai...');
+  const studentHash = await bcrypt.hash('student123', 10);
+  const adminHash = await bcrypt.hash('admin123', 10);
+
+  console.log('Creating demo users...');
+  const demoStudent = await prisma.user.create({
+    data: {
+      email: 'ayush@vitgroww.edu',
+      name: 'Ayush Kumar',
+      studentId: '21BCE0001',
+      role: 'STUDENT',
+      passwordHash: studentHash,
+      phone: '+919876543210',
+      department: 'CSE',
+      year: 3
+    }
+  });
+
+  await prisma.user.create({
+    data: {
+      email: 'admin@vitgroww.edu',
+      name: 'Campus Administrator',
+      role: 'ADMIN',
+      passwordHash: adminHash,
+      phone: '+919876543211',
+      department: 'SAFETY'
+    }
+  });
+
   const passwordHash = await bcrypt.hash('password123', 10);
   
   const usersToCreate = [];
